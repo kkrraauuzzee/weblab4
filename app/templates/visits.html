@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="my-5">Счётчик посещений</h1>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <p class="mb-2">
+            Текущий посетитель: <strong>{{ visitor_name }}</strong>
+            <span class="text-muted">({{ visitor_type }})</span>.
+        </p>
+
+        <p class="fs-5 mb-2">
+            Вы посетили эту страницу <strong>{{ visits_count }}</strong> раз(а).
+        </p>
+
+        <p class="text-muted mb-0">
+            Счётчик хранится в объекте <code>session</code> отдельно для гостя и для каждого авторизованного пользователя.
+            При закрытии браузера обычная session может сброситься.
+        </p>
+    </div>
+</div>
+{% endblock %}

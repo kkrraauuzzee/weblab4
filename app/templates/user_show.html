@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="mb-0">Просмотр пользователя</h1>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">К списку</a>
+        </div>
+
+        <div class="card soft-card">
+            <div class="card-body">
+                <table class="table table-bordered mb-0">
+                    <tbody>
+                        <tr><th class="table-light" style="width: 220px;">Идентификатор</th><td>{{ user.id }}</td></tr>
+                        <tr><th class="table-light">Логин</th><td>{{ user.login }}</td></tr>
+                        <tr><th class="table-light">Фамилия</th><td>{{ user.last_name or '—' }}</td></tr>
+                        <tr><th class="table-light">Имя</th><td>{{ user.first_name }}</td></tr>
+                        <tr><th class="table-light">Отчество</th><td>{{ user.middle_name or '—' }}</td></tr>
+                        <tr><th class="table-light">Роль</th><td>{{ user.role.name if user.role else 'Без роли' }}</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+body {
+    background: #f6f7fb;
+}
+
+main {
+    min-height: calc(100vh - 150px);
+}
+
+.soft-card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+}
+
+.btn, .form-control, .form-select, .alert, .modal-content {
+    border-radius: 0.65rem;
+}
+
+.btn {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.table > :not(caption) > * > * {
+    padding: 1rem;
+}
+
+.navbar {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}

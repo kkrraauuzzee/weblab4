@@ -1,0 +1,45 @@
+{% macro render_user_form(roles, form_data, errors, is_edit=False) %}
+    {% if not is_edit %}
+        <div class="mb-3">
+            <label for="login" class="form-label">Логин</label>
+            <input type="text" class="form-control {% if errors.get('login') %}is-invalid{% endif %}" id="login" name="login" value="{{ form_data.get('login', '') }}" placeholder="Введите логин">
+            {% if errors.get('login') %}<div class="invalid-feedback">{{ errors.get('login') }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Пароль</label>
+            <input type="password" class="form-control {% if errors.get('password') %}is-invalid{% endif %}" id="password" name="password" placeholder="Введите пароль">
+            {% if errors.get('password') %}<div class="invalid-feedback">{{ errors.get('password') }}</div>{% endif %}
+        </div>
+    {% endif %}
+
+    <div class="mb-3">
+        <label for="last_name" class="form-label">Фамилия</label>
+        <input type="text" class="form-control {% if errors.get('last_name') %}is-invalid{% endif %}" id="last_name" name="last_name" value="{{ form_data.get('last_name', '') }}" placeholder="Введите фамилию">
+        {% if errors.get('last_name') %}<div class="invalid-feedback">{{ errors.get('last_name') }}</div>{% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="first_name" class="form-label">Имя</label>
+        <input type="text" class="form-control {% if errors.get('first_name') %}is-invalid{% endif %}" id="first_name" name="first_name" value="{{ form_data.get('first_name', '') }}" placeholder="Введите имя">
+        {% if errors.get('first_name') %}<div class="invalid-feedback">{{ errors.get('first_name') }}</div>{% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label for="middle_name" class="form-label">Отчество</label>
+        <input type="text" class="form-control" id="middle_name" name="middle_name" value="{{ form_data.get('middle_name', '') }}" placeholder="Введите отчество">
+    </div>
+
+    <div class="mb-4">
+        <label for="role_id" class="form-label">Роль</label>
+        <select class="form-select" id="role_id" name="role_id">
+            <option value="">Без роли</option>
+            {% for role in roles %}
+                <option value="{{ role.id }}" {% if form_data.get('role_id')|string == role.id|string %}selected{% endif %}>{{ role.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Отмена</a>
+{% endmacro %}
